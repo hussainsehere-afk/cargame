@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080c11" />
+    <title>Ruined City Drive</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <link rel="stylesheet" href="./style.css?v=20260924-20" />
+    <script type="importmap">
+      {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/","cannon-es":"https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"}}
+    </script>
+  </head>
+  <body>
+    <main id="game" aria-label="3D car driving game"></main>
+    <div id="loading" class="loading" role="status" aria-live="polite">
+      <div class="loading-card">
+        <div class="brand-mark">CD</div><p class="eyebrow">CITY DRIVE</p>
+        <h1 id="loading-title">Preparing the city</h1>
+        <div class="progress-track"><span id="progress-bar"></span></div>
+        <p id="loading-detail">Loading 3D assets…</p>
+      </div>
+    </div>
+    <section class="hud" aria-label="Game controls">
+      <div class="topbar glass"><div><p class="eyebrow">FREE DRIVE</p><strong>PROCEDURAL CITY</strong></div><div class="top-actions"><button id="gfx-button" class="pill-button" aria-label="Cycle graphics quality">GFX: MEDIUM</button><button id="cam-button" class="pill-button" aria-label="Switch camera view">CAM</button><button id="horn-button" class="icon-button" aria-label="Car horn">📢</button><button id="sound-button" class="icon-button" aria-label="Toggle sound">🔊</button><button id="help-button" class="icon-button" aria-label="Show controls">?</button></div></div>
+      <div id="controls-card" class="controls-card glass">
+        <button id="close-help" class="close-button" aria-label="Close controls">×</button><p class="eyebrow">CONTROLS</p>
+        <div><kbd>W</kbd><kbd>↑</kbd><span>Accelerate</span></div><div><kbd>S</kbd><kbd>↓</kbd><span>Reverse / brake</span></div>
+        <div><kbd>A</kbd><kbd>D</kbd><span>Steer</span></div><div><kbd>SPACE</kbd><span>Handbrake</span></div><div><kbd>H</kbd><span>Horn</span></div><div><kbd>C</kbd><span>Camera</span></div><div><kbd>R</kbd><span>Reset car</span></div>
+      </div>
+      <div class="drive-pad" aria-label="Touch driving controls">
+        <button class="drive-key forward" data-code="KeyW" aria-label="Accelerate">▲</button>
+        <button class="drive-key left" data-code="KeyA" aria-label="Steer left">◀</button>
+        <button class="drive-key reverse" data-code="KeyS" aria-label="Brake or reverse">▼</button>
+        <button class="drive-key right" data-code="KeyD" aria-label="Steer right">▶</button>
+        <button class="drive-key brake" data-code="Space" aria-label="Handbrake">HB</button>
+      </div>
+      <div class="speedometer glass" aria-label="Speedometer"><div class="speed-ring" id="speed-ring"><span id="speed">0</span><small>KM/H</small></div><div class="gear"><span id="gear">N</span> GEAR</div></div>
+      <div class="garage glass"><label for="car-select"><span class="eyebrow">PLAYER CAR</span><select id="car-select"><option value="0">2019 BMW M5</option></select></label><button id="reset-button" class="primary-button">Reset car</button></div>
+    </section>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <footer class="credits">2019 BMW M5 3D model + Infinite procedural city &amp; road.</footer>
+    <script type="module" src="./app.js?v=20260924-25"></script>
+  </body>
+</html>
